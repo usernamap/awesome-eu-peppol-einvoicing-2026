@@ -83,3 +83,5 @@ MIT
 - **Universal E-Invoice Viewer & JSON Parser (EN / FR / DE / NL)**: [Factur-X / Peppol UBL / XRechnung 3.0 Viewer & `POST /v1/parse/einvoice`](https://compliance.bltech.tech/tools/einvoice-viewer) · [NL UBL Lezer](https://compliance.bltech.tech/nl/ubl-factuur-lezer) · [NL Peppol Check België](https://compliance.bltech.tech/nl/peppol-check-belgie)
 
 - **ISO 20022 SEPA Direct Debit (`pain.008.001.02` & `.08`) + EPC016-08 Creditor ID Validator**: [SEPA pain.008 Generator & Pre-Flight Checker](https://compliance.bltech.tech/tools/sepa-pain008) — CORE/B2B, FRST/RCUR/OOFF/FNAL, Mandate ID/Date & zero-drift `CtrlSum` (`25` read-only REST & Remote MCP tools).
+
+- **ISO 20022 Bank Statement Reconciliation (`camt.053` & `camt.054` -> ERP JSON / CSV)**: [CAMT.053/054 Viewer & Parser](https://compliance.bltech.tech/tools/camt053-viewer) — OPBD/CLBD parity + automatic Belgian OGM / Swiss QRR / ISO 11649 RF matching (`26` read-only MCP tools, [Status & Trust Center](https://compliance.bltech.tech/status)).
