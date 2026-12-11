@@ -40,8 +40,10 @@ Curated pan-European developer reference for **2026 mandatory B2B e-invoicing**,
 - **[gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu)** (TypeScript) — EN 16931 e-invoice generator.
 
 ### Hosted Stateless Edge APIs & Remote MCP (`0` Java / `0` Headless Chrome)
-- **[EU/FR/BE/DE B2B Compliance & Factur-X API (`compliance.bltech.tech` v2.1.0)](https://compliance.bltech.tech/)** — Zero-LLM, stateless Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`18` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with verifiable SHA-256 / HMAC audit receipts:
+- **[EU/FR/BE/DE B2B Compliance & Factur-X API (`compliance.bltech.tech` v2.2.0)](https://compliance.bltech.tech/)** — Zero-LLM, stateless Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`19` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with verifiable SHA-256 / HMAC audit receipts:
   - **Live OpenPeppol Participant & Capability Lookup (`0208`, `0225`, `9930`, EU-27) + Bulk CSV Peppol Readiness**: [`POST /v1/verify/peppol`](https://compliance.bltech.tech/tools/peppol-lookup) · [`POST /v1/validate/batch`](https://compliance.bltech.tech/tools/batch-validator)
+  - **German KoSIT XRechnung 3.0 (`BR-DE-1..21`) & Leitweg-ID (`BT-10`) Validator / Generator**: [`/de/xrechnung-3-validator-api`](https://compliance.bltech.tech/de/xrechnung-3-validator-api)
+  - **Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++` Mod-97), ISO 11649 `RF` & Swiss `QRR` Reference Engine**: [`POST /v1/validate/payment-ref`](https://compliance.bltech.tech/be/ogm-vcs-peppol-api) · [`/tools/eu-payment-references`](https://compliance.bltech.tech/tools/eu-payment-references)
   - **Upgrade Any PDF (Stripe/Paddle/Puppeteer/Word) or JSON (+ Embedded Vector EPC SEPA QR) -> Hybrid Factur-X / ZUGFeRD PDF/A-3**: [`POST /v1/embed/facturx-pdf`](https://compliance.bltech.tech/tools/pdf-to-facturx) · [Stripe Guide](https://compliance.bltech.tech/guides/stripe-to-facturx)
   - **Generate EPC069-12 / GiroCode SEPA Payment QR Code (ISO/IEC 18004 ECC-M Vector SVG)**: [`POST /v1/generate/epc-qr`](https://compliance.bltech.tech/tools/epc-sepa-qr) · [GiroCode DE](https://compliance.bltech.tech/de/girocode-epc-qr-api)
   - **Generate Multi-VAT EN 16931 Factur-X CII & Peppol BIS 3.0 UBL 2.1 XML**: [`POST /v1/generate/facturx-xml`](https://compliance.bltech.tech/tools/facturx-generator)
