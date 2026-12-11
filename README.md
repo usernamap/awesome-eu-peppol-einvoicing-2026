@@ -40,7 +40,8 @@ Curated pan-European developer reference for **2026 mandatory B2B e-invoicing**,
 - **[gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu)** (TypeScript) — EN 16931 e-invoice generator.
 
 ### Hosted Stateless Edge APIs & Remote MCP (`0` Java / `0` Headless Chrome)
-- **[EU/FR/BE/DE B2B Compliance & Factur-X API (`compliance.bltech.tech` v2.2.0)](https://compliance.bltech.tech/)** — Zero-LLM, stateless Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`19` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with verifiable SHA-256 / HMAC audit receipts:
+- **[EU/FR/BE/DE B2B Compliance & Factur-X API (`compliance.bltech.tech` v2.3.0)](https://compliance.bltech.tech/)** — Zero-LLM, stateless Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`20` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with verifiable SHA-256 / HMAC audit receipts:
+  - **Bidirectional E-Invoice Converter (Peppol UBL 2.1 / XRechnung 3.0 ↔ Factur-X CII ↔ Printable Hybrid PDF/A-3 + GiroCode EPC QR)**: [`POST /v1/convert/einvoice`](https://compliance.bltech.tech/tools/ubl-to-facturx) · [Français](https://compliance.bltech.tech/fr/convertir-ubl-factur-x) · [Deutsch](https://compliance.bltech.tech/de/xrechnung-zu-zugferd-pdf)
   - **Live OpenPeppol Participant & Capability Lookup (`0208`, `0225`, `9930`, EU-27) + Bulk CSV Peppol Readiness**: [`POST /v1/verify/peppol`](https://compliance.bltech.tech/tools/peppol-lookup) · [`POST /v1/validate/batch`](https://compliance.bltech.tech/tools/batch-validator)
   - **German KoSIT XRechnung 3.0 (`BR-DE-1..21`) & Leitweg-ID (`BT-10`) Validator / Generator**: [`/de/xrechnung-3-validator-api`](https://compliance.bltech.tech/de/xrechnung-3-validator-api)
   - **Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++` Mod-97), ISO 11649 `RF` & Swiss `QRR` Reference Engine**: [`POST /v1/validate/payment-ref`](https://compliance.bltech.tech/be/ogm-vcs-peppol-api) · [`/tools/eu-payment-references`](https://compliance.bltech.tech/tools/eu-payment-references)
@@ -50,6 +51,7 @@ Curated pan-European developer reference for **2026 mandatory B2B e-invoicing**,
   - **Generate Bank-Ready ISO 20022 SEPA Credit Transfer XML (`pain.001.001.03` / `.09`)**: [`POST /v1/generate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-pain001)
   - **1-Call EU Supplier KYB (INSEE + Live VIES Art. 138 + SEPA IBAN + Live Peppol)**: [`POST /v1/kyb/eu-supplier`](https://compliance.bltech.tech/tools/kyb-supplier)
   - **Ready-to-import Stripe/Node/Python/Make, n8n, Postman v2.1 & GitHub Actions kits**: [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
+  - **Germany & DACH E-Rechnung 2026 Hub**: [`usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026`](https://github.com/usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026)
   - **French Factur-X 2026 Hub**: [`usernamap/awesome-france-facturx-2026`](https://github.com/usernamap/awesome-france-facturx-2026)
 
 ---
