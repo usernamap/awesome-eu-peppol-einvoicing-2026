@@ -85,3 +85,5 @@ MIT
 - **ISO 20022 SEPA Direct Debit (`pain.008.001.02` & `.08`) + EPC016-08 Creditor ID Validator**: [SEPA pain.008 Generator & Pre-Flight Checker](https://compliance.bltech.tech/tools/sepa-pain008) — CORE/B2B, FRST/RCUR/OOFF/FNAL, Mandate ID/Date & zero-drift `CtrlSum` (`25` read-only REST & Remote MCP tools).
 
 - **ISO 20022 Bank Statement Reconciliation (`camt.053` & `camt.054` -> ERP JSON / CSV)**: [CAMT.053/054 Viewer & Parser](https://compliance.bltech.tech/tools/camt053-viewer) — OPBD/CLBD parity + automatic Belgian OGM / Swiss QRR / ISO 11649 RF matching (`26` read-only MCP tools, [Status & Trust Center](https://compliance.bltech.tech/status)).
+
+- **Universal 5-Format Pan-EU E-Invoice Parser & Converter** (Factur-X CII, Peppol UBL, XRechnung 3.0, **Italy FatturaPA v1.2 SdI**, **Poland KSeF FA(3)** -> ERP JSON / Peppol UBL / Printable Hybrid PDF/A-3): [Italy FatturaPA Viewer](https://compliance.bltech.tech/it/lettore-fattura-elettronica-xml) · [Poland KSeF Viewer](https://compliance.bltech.tech/pl/podglad-faktury-ksef-xml).
