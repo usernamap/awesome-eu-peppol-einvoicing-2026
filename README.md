@@ -51,6 +51,7 @@ Curated pan-European developer reference for **2026 mandatory B2B e-invoicing**,
   - **Generate & Pre-Flight Validate Bank-Ready ISO 20022 SEPA Credit Transfer XML (`pain.001.001.03` / `.09`)**: [`POST /v1/generate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-pain001) · [`POST /v1/validate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-validator)
   - **1-Call EU Supplier KYB (INSEE + Live VIES Art. 138 + SEPA IBAN + Live Peppol)**: [`POST /v1/kyb/eu-supplier`](https://compliance.bltech.tech/tools/kyb-supplier)
   - **Ready-to-import Stripe/Node/Python/Make, n8n, Postman v2.1 & GitHub Actions kits**: [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
+  - **Belgium Peppol 2026 Hub (`0208`/`9925` & OGM/VCS)**: [`usernamap/awesome-belgium-peppol-2026`](https://github.com/usernamap/awesome-belgium-peppol-2026)
   - **Germany & DACH E-Rechnung 2026 Hub**: [`usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026`](https://github.com/usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026)
   - **French Factur-X 2026 Hub**: [`usernamap/awesome-france-facturx-2026`](https://github.com/usernamap/awesome-france-facturx-2026)
 
