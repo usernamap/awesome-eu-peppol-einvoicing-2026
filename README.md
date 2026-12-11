@@ -81,3 +81,5 @@ curl -sS -X POST https://compliance.bltech.tech/v1/generate/sepa-pain001 \
 MIT
 
 - **Universal E-Invoice Viewer & JSON Parser (EN / FR / DE / NL)**: [Factur-X / Peppol UBL / XRechnung 3.0 Viewer & `POST /v1/parse/einvoice`](https://compliance.bltech.tech/tools/einvoice-viewer) · [NL UBL Lezer](https://compliance.bltech.tech/nl/ubl-factuur-lezer) · [NL Peppol Check België](https://compliance.bltech.tech/nl/peppol-check-belgie)
+
+- **ISO 20022 SEPA Direct Debit (`pain.008.001.02` & `.08`) + EPC016-08 Creditor ID Validator**: [SEPA pain.008 Generator & Pre-Flight Checker](https://compliance.bltech.tech/tools/sepa-pain008) — CORE/B2B, FRST/RCUR/OOFF/FNAL, Mandate ID/Date & zero-drift `CtrlSum` (`25` read-only REST & Remote MCP tools).
