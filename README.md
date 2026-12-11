@@ -79,3 +79,5 @@ curl -sS -X POST https://compliance.bltech.tech/v1/generate/sepa-pain001 \
 
 ## License
 MIT
+
+- **Universal E-Invoice Viewer & JSON Parser (EN / FR / DE / NL)**: [Factur-X / Peppol UBL / XRechnung 3.0 Viewer & `POST /v1/parse/einvoice`](https://compliance.bltech.tech/tools/einvoice-viewer) · [NL UBL Lezer](https://compliance.bltech.tech/nl/ubl-factuur-lezer) · [NL Peppol Check België](https://compliance.bltech.tech/nl/peppol-check-belgie)
