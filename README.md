@@ -87,3 +87,9 @@ MIT
 - **ISO 20022 Bank Statement Reconciliation (`camt.053` & `camt.054` -> ERP JSON / CSV)**: [CAMT.053/054 Viewer & Parser](https://compliance.bltech.tech/tools/camt053-viewer) — OPBD/CLBD parity + automatic Belgian OGM / Swiss QRR / ISO 11649 RF matching (`26` read-only MCP tools, [Status & Trust Center](https://compliance.bltech.tech/status)).
 
 - **Universal 5-Format Pan-EU E-Invoice Parser & Converter** (Factur-X CII, Peppol UBL, XRechnung 3.0, **Italy FatturaPA v1.2 SdI**, **Poland KSeF FA(3)** -> ERP JSON / Peppol UBL / Printable Hybrid PDF/A-3): [Italy FatturaPA Viewer](https://compliance.bltech.tech/it/lettore-fattura-elettronica-xml) · [Poland KSeF Viewer](https://compliance.bltech.tech/pl/podglad-faktury-ksef-xml).
+
+## Batch CSV / Excel -> Pan-EU E-Invoices (`.zip`) & Nordics Coverage (v2.25.0)
+
+- **Excel / CSV Invoice Register -> Hybrid Factur-X PDF/A-3, Peppol BIS 3.0, XRechnung 3.0, Dutch NLCIUS & Norway EHF 3.0 `.zip`** : [Batch CSV to Factur-X / Peppol `.zip` Generator](https://compliance.bltech.tech/tools/csv-to-facturx)
+- **Excel / CSV -> Bank-Ready ISO 20022 SEPA XML (`pain.001` & `pain.008`)** : [CSV to SEPA XML Converter](https://compliance.bltech.tech/tools/csv-to-sepa-xml)
+- **Nordics Native Coverage**: [Norway EHF 3.0 (`0192` ELMA)](https://compliance.bltech.tech/no/ehf-3-0-validator-peppol) · [Sweden Peppol BIS 3.0 (`0007`)](https://compliance.bltech.tech/se/peppol-bis-3-faktura-validator) · Denmark NemHandel `0184` CVR · [Live Interactive 28-Endpoint API Runner](https://compliance.bltech.tech/docs/api)
