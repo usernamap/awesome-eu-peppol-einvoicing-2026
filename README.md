@@ -90,6 +90,7 @@ MIT
 
 ## Batch CSV / Excel -> Pan-EU E-Invoices (`.zip`) & Nordics Coverage (v2.25.0)
 
+- **[7-Format EU XML E-Invoice -> Human-Readable A4 Invoice & Hybrid PDF/A-3B Renderer](https://compliance.bltech.tech/tools/xml-to-pdf-invoice)** — Paste or drop any Peppol UBL, XRechnung 3.0, Factur-X CII, ebInterface 6.1, FatturaPA, KSeF FA(3), or Facturae XML to render a printable A4 invoice sheet and download a Hybrid PDF/A-3B with EPC069-12 SEPA QR.
 - **Excel / CSV Invoice Register -> Hybrid Factur-X PDF/A-3, Peppol BIS 3.0, XRechnung 3.0, Dutch NLCIUS & Norway EHF 3.0 `.zip`** : [Batch CSV to Factur-X / Peppol `.zip` Generator](https://compliance.bltech.tech/tools/csv-to-facturx)
 - **Excel / CSV -> Bank-Ready ISO 20022 SEPA XML (`pain.001` & `pain.008`)** : [CSV to SEPA XML Converter](https://compliance.bltech.tech/tools/csv-to-sepa-xml)
 - **Nordics Native Coverage**: [Norway EHF 3.0 (`0192` ELMA)](https://compliance.bltech.tech/no/ehf-3-0-validator-peppol) · [Sweden Peppol BIS 3.0 (`0007`)](https://compliance.bltech.tech/se/peppol-bis-3-faktura-validator) · Denmark NemHandel `0184` CVR · [Live Interactive 28-Endpoint API Runner](https://compliance.bltech.tech/docs/api)
