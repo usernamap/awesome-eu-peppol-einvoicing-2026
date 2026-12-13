@@ -39,44 +39,54 @@ Curated pan-European developer reference for **2026 mandatory B2B e-invoicing**,
 - **[horstoeko/zugferd](https://github.com/horstoeko/zugferd)** (PHP) — PHP ZUGFeRD / XRechnung / Factur-X library.
 - **[gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu)** (TypeScript) — EN 16931 e-invoice generator.
 
-### Hosted Stateless Edge APIs & Remote MCP (`0` Java / `0` Headless Chrome)
-- **[Bulk Supplier IBAN / BIC Validator & SEPA Country Fraud Auditor](https://compliance.bltech.tech/tools/bulk-iban-validator)** — Catch Mod-97 errors, non-SEPA accounts, and BEC country mismatches from CSV/Excel supplier runs.
+### Hosted tools and API
+
+**Try two invoices without a key.** [Open the sample CSV](https://compliance.bltech.tech/tools/csv-to-facturx#two-invoices), generate the batch and compare the two PDFs with the source rows. The ZIP includes a SHA-256 manifest. Use [the file guide](https://github.com/usernamap/eu-b2b-compliance-mcp/blob/v2.28.8/examples/csv-to-facturx.md) to check its contents.
+
+BLTECH operates the API. [Compare the free limits, one-time pack and subscriptions](https://compliance.bltech.tech/pricing). The directory lookup below sends participant identifiers to OpenPeppol. Treat an unavailable registry as an inconclusive result.
+
+- **[Bulk Supplier IBAN / BIC Validator & SEPA country checks](https://compliance.bltech.tech/tools/bulk-iban-validator)** — Review checksum failures and unexpected account countries. Verify account ownership independently.
 - **[Full Nordics Peppol Suite: Norway EHF 3.0 (`0192`)](https://compliance.bltech.tech/no/ehf-3-0-validator-peppol) · [Sweden (`0007`)](https://compliance.bltech.tech/se/peppol-bis-3-faktura-validator) · [Denmark NemHandel (`0184`)](https://compliance.bltech.tech/dk/nemhandel-cvr-peppol-api) · [Finland OVT (`0037`)](https://compliance.bltech.tech/fi/finvoice-peppol-ovt-api)**.
-- **[EU/FR/BE/DE B2B Compliance & Factur-X API (`compliance.bltech.tech` v2.5.0)](https://compliance.bltech.tech/)** — Zero-LLM, stateless Cloudflare Edge API (`OpenAPI 3.1`), Remote MCP (`22` read-only tools at `/mcp`), and A2A v0.3 (`/a2a`) with verifiable SHA-256 / HMAC audit receipts:
+- **[BLTECH compliance API](https://compliance.bltech.tech/)** — [REST requests](https://compliance.bltech.tech/docs/api), [27 MCP tools](https://compliance.bltech.tech/docs/mcp) and A2A. To authenticate a receipt, check both `server_authenticated: true` and `verification_status: "authenticated"` in the [verifier](https://compliance.bltech.tech/tools/verify-receipt). A checksum alone cannot identify the server.
   - **1-Call Pan-EU 2026 E-Invoicing Readiness Audit (Live INSEE + VIES Art. 138 + OpenPeppol Score `0–100` + Bulk CSV)**: [`POST /v1/readiness/einvoice-2026`](https://compliance.bltech.tech/tools/einvoice-readiness-2026) · [FR](https://compliance.bltech.tech/fr/test-eligibilite-facture-electronique-2026) · [BE](https://compliance.bltech.tech/be/peppol-readiness-check) · [DE](https://compliance.bltech.tech/de/e-rechnung-check-2026)
   - **Bidirectional E-Invoice Converter (Peppol UBL 2.1 / XRechnung 3.0 ↔ Factur-X CII ↔ Printable Hybrid PDF/A-3 + GiroCode EPC QR)**: [`POST /v1/convert/einvoice`](https://compliance.bltech.tech/tools/ubl-to-facturx) · [Français](https://compliance.bltech.tech/fr/convertir-ubl-factur-x) · [Deutsch](https://compliance.bltech.tech/de/xrechnung-zu-zugferd-pdf)
   - **Live OpenPeppol Participant & Capability Lookup (`0208`, `0225`, `9930`, EU-27) + Bulk CSV Peppol Readiness**: [`POST /v1/verify/peppol`](https://compliance.bltech.tech/tools/peppol-lookup) · [`POST /v1/validate/batch`](https://compliance.bltech.tech/tools/batch-validator)
   - **German KoSIT XRechnung 3.0 (`BR-DE-1..21`) & Leitweg-ID (`BT-10`) Validator / Generator**: [`/de/xrechnung-3-validator-api`](https://compliance.bltech.tech/de/xrechnung-3-validator-api)
   - **Belgian OGM/VCS (`+++XXX/XXXX/XXXXX+++` Mod-97), ISO 11649 `RF` & Swiss `QRR` Reference Engine**: [`POST /v1/validate/payment-ref`](https://compliance.bltech.tech/be/ogm-vcs-peppol-api) · [`/tools/eu-payment-references`](https://compliance.bltech.tech/tools/eu-payment-references)
-  - **Upgrade Any PDF (Stripe/Paddle/Puppeteer/Word) or JSON (+ Embedded Vector EPC SEPA QR) -> Hybrid Factur-X / ZUGFeRD PDF/A-3**: [`POST /v1/embed/facturx-pdf`](https://compliance.bltech.tech/tools/pdf-to-facturx) · [Stripe Guide](https://compliance.bltech.tech/guides/stripe-to-facturx)
+  - **Create a hybrid PDF from structured data or attach matching XML to a supported PDF** — [`POST /v1/embed/facturx-pdf`](https://compliance.bltech.tech/tools/pdf-to-facturx) · [Stripe Guide](https://compliance.bltech.tech/guides/stripe-to-facturx)
   - **Generate EPC069-12 / GiroCode SEPA Payment QR Code (ISO/IEC 18004 ECC-M Vector SVG)**: [`POST /v1/generate/epc-qr`](https://compliance.bltech.tech/tools/epc-sepa-qr) · [GiroCode DE](https://compliance.bltech.tech/de/girocode-epc-qr-api)
   - **Generate Multi-VAT EN 16931 Factur-X CII & Peppol BIS 3.0 UBL 2.1 XML**: [`POST /v1/generate/facturx-xml`](https://compliance.bltech.tech/tools/facturx-generator)
-  - **Generate & Pre-Flight Validate Bank-Ready ISO 20022 SEPA Credit Transfer XML (`pain.001.001.03` / `.09`)**: [`POST /v1/generate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-pain001) · [`POST /v1/validate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-validator)
+  - **Generate & Pre-Flight Validate ISO 20022 SEPA Credit Transfer XML (`pain.001.001.03` / `.09`)**: [`POST /v1/generate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-pain001) · [`POST /v1/validate/sepa-pain001`](https://compliance.bltech.tech/tools/sepa-validator)
   - **1-Call EU Supplier KYB (INSEE + Live VIES Art. 138 + SEPA IBAN + Live Peppol)**: [`POST /v1/kyb/eu-supplier`](https://compliance.bltech.tech/tools/kyb-supplier)
-  - **Ready-to-import Stripe/Node/Python/Make, n8n, Postman v2.1 & GitHub Actions kits**: [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
+  - **Integration examples and the 28-request Postman collection** — [`usernamap/eu-b2b-compliance-mcp`](https://github.com/usernamap/eu-b2b-compliance-mcp)
   - **Belgium Peppol 2026 Hub (`0208`/`9925` & OGM/VCS)**: [`usernamap/awesome-belgium-peppol-2026`](https://github.com/usernamap/awesome-belgium-peppol-2026)
   - **Germany & DACH E-Rechnung 2026 Hub**: [`usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026`](https://github.com/usernamap/awesome-germany-erechnung-xrechnung-zugferd-2026)
   - **French Factur-X 2026 Hub**: [`usernamap/awesome-france-facturx-2026`](https://github.com/usernamap/awesome-france-facturx-2026)
 
 ---
 
-## 4. Quick 1-Call Verification Examples (`cURL`)
+## 4. Test a lookup, a PDF and a transfer file
+
+For the first two examples, inspect the JSON response before using any output. The Peppol lookup reports directory availability. For the invoice, check `valid` and `round_trip_verified` before decoding `pdf_base64`. A net amount of €290 at 19% VAT gives €345.10 gross.
 
 ```bash
 # 1. Verify Belgian or French buyer on live OpenPeppol (0208 / 0225)
-curl -sS -X POST https://compliance.bltech.tech/v1/verify/peppol \
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/verify/peppol \
   -H "Content-Type: application/json" \
   -d '{"vat": "BE0403199702"}'
 
 # 2. Generate a hybrid Factur-X / ZUGFeRD PDF/A-3 directly from JSON
-curl -sS -X POST https://compliance.bltech.tech/v1/embed/facturx-pdf \
-  -H "Content-Type: application/json" -H "Accept: application/pdf" -o invoice_pdfa3.pdf \
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/embed/facturx-pdf \
+  -H "Content-Type: application/json" \
   -d '{"invoice":{"invoice_number":"RE-2026-0042","issue_date":"2026-12-11","currency":"EUR","seller":{"name":"Muster SaaS GmbH","vat":"DE136695976","country":"DE"},"buyer":{"name":"Beispiel AG","vat":"DE811569869","country":"DE"},"lines":[{"description":"B2B API Plan","quantity":1,"unit_price":290,"vat_rate":19}]}}'
+```
 
-# 3. Generate a bank-ready ISO 20022 SEPA pain.001 XML batch
-curl -sS -X POST https://compliance.bltech.tech/v1/generate/sepa-pain001 \
-  -H "Content-Type: application/json" -H "Accept: application/xml" -o sepa_batch.xml \
-  -d '{"schema":"pain.001.001.03","execution_date":"2026-12-15","debtor":{"name":"ACME EU","iban":"FR7630006000011234567890189"},"transfers":[{"creditor_name":"Hetzner GmbH","creditor_iban":"DE89370400440532013000","amount":49.90,"remittance_info":"RE-2026-0042"}]}'
+Use your own reviewed, synthetic `test-transfers.json` for the next request. The [request template](https://compliance.bltech.tech/docs/api) shows the required fields. Review the debtor, beneficiaries, execution date, amounts and currency and use numeric amounts. Never submit sample data to a bank.
+
+```bash
+curl -q -fsS -X POST https://compliance.bltech.tech/v1/generate/sepa-pain001 \
+  -H "Content-Type: application/json" \
+  --data-binary @test-transfers.json
 ```
 
 ## License
@@ -84,15 +94,15 @@ MIT
 
 - **Universal E-Invoice Viewer & JSON Parser (EN / FR / DE / NL)**: [Factur-X / Peppol UBL / XRechnung 3.0 Viewer & `POST /v1/parse/einvoice`](https://compliance.bltech.tech/tools/einvoice-viewer) · [NL UBL Lezer](https://compliance.bltech.tech/nl/ubl-factuur-lezer) · [NL Peppol Check België](https://compliance.bltech.tech/nl/peppol-check-belgie)
 
-- **ISO 20022 SEPA Direct Debit (`pain.008.001.02` & `.08`) + EPC016-08 Creditor ID Validator**: [SEPA pain.008 Generator & Pre-Flight Checker](https://compliance.bltech.tech/tools/sepa-pain008) — CORE/B2B, FRST/RCUR/OOFF/FNAL, Mandate ID/Date & zero-drift `CtrlSum` (`25` read-only REST & Remote MCP tools).
+- **ISO 20022 SEPA Direct Debit (`pain.008.001.02` & `.08`) + EPC016-08 Creditor ID Validator**: [SEPA pain.008 Generator & Pre-Flight Checker](https://compliance.bltech.tech/tools/sepa-pain008) — Check payment sequence, mandate reference, signature date and control sum.
 
-- **ISO 20022 Bank Statement Reconciliation (`camt.053` & `camt.054` -> ERP JSON / CSV)**: [CAMT.053/054 Viewer & Parser](https://compliance.bltech.tech/tools/camt053-viewer) — OPBD/CLBD parity + automatic Belgian OGM / Swiss QRR / ISO 11649 RF matching (`26` read-only MCP tools, [Status & Trust Center](https://compliance.bltech.tech/status)).
+- **ISO 20022 Bank Statement Reconciliation (`camt.053` & `camt.054` -> ERP JSON / CSV)**: [CAMT.053/054 Viewer & Parser](https://compliance.bltech.tech/tools/camt053-viewer) — Verify opening and closing balances separately for each currency. Check [service status](https://compliance.bltech.tech/status) independently.
 
 - **Universal 5-Format Pan-EU E-Invoice Parser & Converter** (Factur-X CII, Peppol UBL, XRechnung 3.0, **Italy FatturaPA v1.2 SdI**, **Poland KSeF FA(3)** -> ERP JSON / Peppol UBL / Printable Hybrid PDF/A-3): [Italy FatturaPA Viewer](https://compliance.bltech.tech/it/lettore-fattura-elettronica-xml) · [Poland KSeF Viewer](https://compliance.bltech.tech/pl/podglad-faktury-ksef-xml).
 
-## Batch CSV / Excel -> Pan-EU E-Invoices (`.zip`) & Nordics Coverage (v2.25.0)
+## Batch CSV / Excel -> Pan-EU E-Invoices (`.zip`) & Nordics Coverage
 
 - **[7-Format EU XML E-Invoice -> Human-Readable A4 Invoice & Hybrid PDF/A-3B Renderer](https://compliance.bltech.tech/tools/xml-to-pdf-invoice)** — Paste or drop any Peppol UBL, XRechnung 3.0, Factur-X CII, ebInterface 6.1, FatturaPA, KSeF FA(3), or Facturae XML to render a printable A4 invoice sheet and download a Hybrid PDF/A-3B with EPC069-12 SEPA QR.
 - **Excel / CSV Invoice Register -> Hybrid Factur-X PDF/A-3, Peppol BIS 3.0, XRechnung 3.0, Dutch NLCIUS & Norway EHF 3.0 `.zip`** : [Batch CSV to Factur-X / Peppol `.zip` Generator](https://compliance.bltech.tech/tools/csv-to-facturx)
-- **Excel / CSV -> Bank-Ready ISO 20022 SEPA XML (`pain.001` & `pain.008`)** : [CSV to SEPA XML Converter](https://compliance.bltech.tech/tools/csv-to-sepa-xml)
+- **Excel / CSV -> ISO 20022 SEPA XML (`pain.001` & `pain.008`)** : [CSV to SEPA XML Converter](https://compliance.bltech.tech/tools/csv-to-sepa-xml)
 - **Nordics Native Coverage**: [Norway EHF 3.0 (`0192` ELMA)](https://compliance.bltech.tech/no/ehf-3-0-validator-peppol) · [Sweden Peppol BIS 3.0 (`0007`)](https://compliance.bltech.tech/se/peppol-bis-3-faktura-validator) · Denmark NemHandel `0184` CVR · [Live Interactive 28-Endpoint API Runner](https://compliance.bltech.tech/docs/api)
